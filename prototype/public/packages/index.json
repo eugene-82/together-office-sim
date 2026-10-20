@@ -1,0 +1,11 @@
+{
+  "installed": [
+    { "id": "office.basic-studio", "type": "office", "path": "office.basic-studio" },
+    { "id": "char.mint-hoodie", "type": "character", "path": "char.mint-hoodie" },
+    { "id": "char.amber-cardigan", "type": "character", "path": "char.amber-cardigan" },
+    { "id": "char.sky-beret", "type": "character", "path": "char.sky-beret" },
+    { "id": "char.pixel-bot", "type": "character", "path": "char.pixel-bot" },
+    { "id": "char.mannequin", "type": "character", "path": "char.mannequin" },
+    { "id": "char.broken-script", "type": "character", "path": "char.broken-script" }
+  ]
+}

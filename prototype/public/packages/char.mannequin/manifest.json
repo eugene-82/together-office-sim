@@ -1,0 +1,45 @@
+{
+  "schema": "together.character/1",
+  "id": "char.mannequin",
+  "version": "0.1.0",
+  "engine": ">=1.0 <2.0",
+  "name": "마네킹(모션 1개뿐)",
+  "shapes": {
+    "size": [
+      40,
+      60
+    ],
+    "skin": "#d6d3cd",
+    "hair": "#d6d3cd",
+    "hairStyle": "none",
+    "body": "#9ca3af",
+    "accent": "#e5e7eb",
+    "legs": "#6b7280",
+    "accessory": "none",
+    "outline": "#4b5563"
+  },
+  "poses": [
+    {
+      "bob": 0,
+      "arms": "down",
+      "eyes": "open",
+      "mouth": "flat"
+    }
+  ],
+  "directions": [
+    "down"
+  ],
+  "motions": {
+    "idle": {
+      "frames": [
+        0
+      ],
+      "fps": 1,
+      "loop": true
+    }
+  },
+  "fallbacks": {},
+  "files": [
+    "manifest.json"
+  ]
+}

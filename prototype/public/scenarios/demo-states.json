@@ -1,0 +1,438 @@
+{
+  "schema": "together.scenario/1",
+  "id": "demo-states",
+  "title": "상태 데모 — 차단·휴식·일시정지·거부",
+  "description": "15장에 없는 모션(차단·휴식·일시정지)과 리듀서의 E3 완료 거부를 보여주는 짧은 가짜 시나리오.",
+  "fake": true,
+  "events": [
+    {
+      "ts": "2026-10-21T10:00:00+09:00",
+      "type": "employee.connection_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "ready",
+        "detail": "Codex 세션 준비됨"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:00+09:00",
+      "type": "employee.connection_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "ready",
+        "detail": "Claude Code 세션 준비됨"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:00+09:00",
+      "type": "employee.connection_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "verifying_integration",
+        "detail": "Antigravity 2.0 연동 검증 중 — 대체 방식 자동 사용 안 함(AC-R5)"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:00+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "idle",
+        "detail": "대기 중"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:00+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "idle",
+        "detail": "대기 중"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:00+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "resting",
+        "detail": "연동 검증 중"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:01+09:00",
+      "type": "company.run_state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "state": "running"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:02+09:00",
+      "type": "task.created",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task": {
+          "id": "T-6",
+          "title": "거래 내역 CSV 내보내기",
+          "owner": "emp_gpt",
+          "reviewer": "emp_claude",
+          "decision": null,
+          "depends_on": [],
+          "criteria": [
+            {
+              "id": "AC-61",
+              "text": "CSV 다운로드 테스트 통과",
+              "verify": "command:test"
+            }
+          ],
+          "leases": [
+            {
+              "path": "src/lib/export.ts",
+              "mode": "write"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:02+09:00",
+      "type": "task.created",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task": {
+          "id": "T-7",
+          "title": "설정 화면 정리",
+          "owner": "emp_claude",
+          "reviewer": "emp_gpt",
+          "decision": null,
+          "depends_on": [],
+          "criteria": [
+            {
+              "id": "AC-71",
+              "text": "기존 테스트 통과",
+              "verify": "command:test"
+            }
+          ],
+          "leases": [
+            {
+              "path": "src/pages/Settings.tsx",
+              "mode": "write"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:02+09:00",
+      "type": "lease.granted",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "lease_id": "L-T-6",
+        "task_id": "T-6",
+        "owner": "emp_gpt",
+        "path": "src/lib/export.ts",
+        "mode": "write",
+        "ttl_min": 20
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:02+09:00",
+      "type": "lease.granted",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "lease_id": "L-T-7",
+        "task_id": "T-7",
+        "owner": "emp_claude",
+        "path": "src/pages/Settings.tsx",
+        "mode": "write",
+        "ttl_min": 20
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:03+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-6",
+        "from": "todo",
+        "to": "in_progress",
+        "reason": "예약 성공",
+        "evidence_ids": [],
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:03+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-7",
+        "from": "todo",
+        "to": "in_progress",
+        "reason": "예약 성공",
+        "evidence_ids": [],
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:03+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "working",
+        "task_id": "T-6",
+        "detail": "CSV 내보내기 구현"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:03+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "working",
+        "task_id": "T-7",
+        "detail": "설정 화면 정리"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:20+09:00",
+      "type": "employee.connection_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "limit_reached",
+        "detail": "Claude Code 사용량 한도 · 재시도 10:20"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:20+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "resting",
+        "task_id": "T-7",
+        "detail": "Claude Code 사용량 한도 · 재시도 10:20"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:20+09:00",
+      "type": "notification.raised",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "notification_id": "N-11",
+        "level": "critical",
+        "title": "Claude 직원 사용량 한도",
+        "body": "T-7 대기. 재배정은 결재가 필요합니다(검토자 분리 규칙)."
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:35+09:00",
+      "type": "task.status_changed",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E3",
+      "payload": {
+        "task_id": "T-6",
+        "from": "in_progress",
+        "to": "done",
+        "reason": "직원 출력: \"완료했습니다\"",
+        "evidence_ids": [],
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:50+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-6",
+        "from": "in_progress",
+        "to": "blocked",
+        "reason": "결재 필요: CSV 라이브러리 도입 여부",
+        "evidence_ids": [],
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:50+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "blocked",
+        "task_id": "T-6",
+        "detail": "결재 대기: CSV 라이브러리 도입 여부"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:00:50+09:00",
+      "type": "notification.raised",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "notification_id": "N-12",
+        "level": "warn",
+        "title": "결재 요청",
+        "body": "CSV 라이브러리 도입(A) vs 직접 구현(B) — 추천 B(신규 의존성 최소화 MEM-9)"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:01:10+09:00",
+      "type": "boss.instruction",
+      "source": "boss",
+      "actor": "boss",
+      "evidence_level": "T0",
+      "payload": {
+        "text": "전체 일시정지",
+        "target": "all"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:01:10+09:00",
+      "type": "company.run_state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "state": "paused",
+        "reason": "사장 일시정지"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:01:10+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "paused",
+        "task_id": "T-6",
+        "detail": "사장 일시정지"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:01:40+09:00",
+      "type": "boss.instruction",
+      "source": "boss",
+      "actor": "boss",
+      "evidence_level": "T0",
+      "payload": {
+        "text": "재개",
+        "target": "all"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:01:40+09:00",
+      "type": "company.run_state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "state": "running",
+        "reason": "사장 재개"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:01:40+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "blocked",
+        "task_id": "T-6",
+        "detail": "결재 대기: CSV 라이브러리 도입 여부"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:02:00+09:00",
+      "type": "employee.connection_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "checking",
+        "detail": "재시도 시각 도래 · 재확인 중"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:02:05+09:00",
+      "type": "employee.connection_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "ready",
+        "detail": "Claude Code 세션 준비됨"
+      }
+    },
+    {
+      "ts": "2026-10-21T10:02:05+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "working",
+        "task_id": "T-7",
+        "detail": "설정 화면 정리(재개)"
+      }
+    }
+  ]
+}

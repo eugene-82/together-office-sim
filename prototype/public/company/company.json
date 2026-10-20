@@ -1,0 +1,11 @@
+{
+  "id": "co_budget",
+  "name": "가계부 앱 주식회사",
+  "project_dir": "C:\\work\\budget-app",
+  "theme_ref": "office.basic-studio",
+  "employees": [
+    { "id": "emp_gpt", "display_name": "GPT", "tool": "Codex", "character_ref": "char.mint-hoodie", "desk_id": "desk-1", "roles": ["회의", "구현", "검토"] },
+    { "id": "emp_claude", "display_name": "Claude", "tool": "Claude Code", "character_ref": "char.amber-cardigan", "desk_id": "desk-2", "roles": ["회의", "구현", "검토"] },
+    { "id": "emp_gemini", "display_name": "Gemini", "tool": "Antigravity 2.0", "character_ref": "char.sky-beret", "desk_id": "desk-3", "roles": ["회의 기록", "결정 업무화", "보고"] }
+  ]
+}

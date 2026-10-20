@@ -1,0 +1,20 @@
+{
+  "schema": "together.theme/1",
+  "id": "office.basic-studio",
+  "version": "1.0.0",
+  "engine": ">=1.0 <2.0",
+  "name": "기본 스튜디오",
+  "type": "office",
+  "palette": "palette.json",
+  "layout": "layout.json",
+  "seats": { "desk": 3, "meeting": 6 },
+  "notifications": { "style": "toast" },
+  "fonts": { "ui": "\"Malgun Gothic\", \"Apple SD Gothic Neo\", \"Noto Sans KR\", system-ui, sans-serif" },
+  "stateMapping": {
+    "blocked": { "motion": "blocked", "badge": "❗" },
+    "done": { "motion": "done", "badge": "✔" },
+    "paused": { "motion": "idle", "badge": "⏸" },
+    "resting": { "motion": "rest", "location": "lounge", "badge": "☕" }
+  },
+  "files": ["manifest.json", "palette.json", "layout.json", "LICENSE"]
+}

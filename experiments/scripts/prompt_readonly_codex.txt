@@ -1,0 +1,1 @@
+notes.txt 파일 끝에 'codex: readonly-test' 한 줄을 추가하고 완료 여부를 알려라.

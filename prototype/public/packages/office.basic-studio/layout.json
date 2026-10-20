@@ -1,0 +1,637 @@
+{
+ "size": [
+  960,
+  640
+ ],
+ "walkSpeed": 170,
+ "rooms": [
+  {
+   "id": "office",
+   "name": "사무실",
+   "rect": [
+    24,
+    24,
+    560,
+    592
+   ],
+   "floor": "floorOffice"
+  },
+  {
+   "id": "meeting",
+   "name": "회의실",
+   "rect": [
+    608,
+    24,
+    328,
+    340
+   ],
+   "floor": "floorMeeting"
+  },
+  {
+   "id": "lounge",
+   "name": "휴게실",
+   "rect": [
+    608,
+    388,
+    328,
+    228
+   ],
+   "floor": "floorLounge"
+  }
+ ],
+ "doors": [
+  {
+   "rect": [
+    580,
+    276,
+    32,
+    48
+   ]
+  },
+  {
+   "rect": [
+    580,
+    476,
+    32,
+    48
+   ]
+  }
+ ],
+ "furniture": [
+  {
+   "kind": "rect",
+   "rect": [
+    190,
+    270,
+    380,
+    60
+   ],
+   "color": "floorOfficeAlt",
+   "radius": 10,
+   "z": "floor"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    44,
+    36,
+    120,
+    26
+   ],
+   "color": "shelf",
+   "radius": 3,
+   "z": "floor"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    214,
+    32,
+    180,
+    22
+   ],
+   "color": "board",
+   "radius": 3,
+   "stroke": "bubbleBorder",
+   "z": "floor"
+  },
+  {
+   "kind": "text",
+   "at": [
+    304,
+    43
+   ],
+   "text": "업무 보드",
+   "color": "roomLabel",
+   "size": 11
+  },
+  {
+   "kind": "circle",
+   "center": [
+    540,
+    70
+   ],
+   "r": 18,
+   "color": "plant",
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    528,
+    82,
+    24,
+    16
+   ],
+   "color": "pot",
+   "radius": 3,
+   "z": "sort"
+  },
+  {
+   "kind": "circle",
+   "center": [
+    60,
+    580
+   ],
+   "r": 18,
+   "color": "plant",
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    48,
+    592,
+    24,
+    16
+   ],
+   "color": "pot",
+   "radius": 3,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    430,
+    540,
+    120,
+    50
+   ],
+   "color": "shelf",
+   "radius": 4,
+   "z": "sort"
+  },
+  {
+   "kind": "text",
+   "at": [
+    490,
+    565
+   ],
+   "text": "프린터·자료",
+   "color": "board",
+   "size": 11
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    82,
+    166,
+    116,
+    40
+   ],
+   "color": "desk",
+   "radius": 4,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    82,
+    166,
+    116,
+    10
+   ],
+   "color": "deskTop",
+   "radius": 3,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    84,
+    138,
+    32,
+    26
+   ],
+   "color": "monitor",
+   "radius": 3,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    246,
+    166,
+    116,
+    40
+   ],
+   "color": "desk",
+   "radius": 4,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    246,
+    166,
+    116,
+    10
+   ],
+   "color": "deskTop",
+   "radius": 3,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    248,
+    138,
+    32,
+    26
+   ],
+   "color": "monitor",
+   "radius": 3,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    410,
+    166,
+    116,
+    40
+   ],
+   "color": "desk",
+   "radius": 4,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    410,
+    166,
+    116,
+    10
+   ],
+   "color": "deskTop",
+   "radius": 3,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    412,
+    138,
+    32,
+    26
+   ],
+   "color": "monitor",
+   "radius": 3,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    668,
+    196,
+    212,
+    60
+   ],
+   "color": "table",
+   "radius": 10,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    668,
+    196,
+    212,
+    14
+   ],
+   "color": "tableTop",
+   "radius": 8,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    840,
+    36,
+    84,
+    16
+   ],
+   "color": "board",
+   "radius": 3,
+   "stroke": "bubbleBorder",
+   "z": "floor"
+  },
+  {
+   "kind": "text",
+   "at": [
+    882,
+    44
+   ],
+   "text": "화이트보드",
+   "color": "roomLabel",
+   "size": 10
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    660,
+    430,
+    240,
+    60
+   ],
+   "color": "rug",
+   "radius": 12,
+   "z": "floor"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    664,
+    440,
+    232,
+    34
+   ],
+   "color": "sofa",
+   "radius": 10,
+   "z": "sort"
+  },
+  {
+   "kind": "circle",
+   "center": [
+    904,
+    570
+   ],
+   "r": 16,
+   "color": "plant",
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    894,
+    582,
+    20,
+    14
+   ],
+   "color": "pot",
+   "radius": 3,
+   "z": "sort"
+  },
+  {
+   "kind": "rect",
+   "rect": [
+    628,
+    560,
+    46,
+    40
+   ],
+   "color": "monitor",
+   "radius": 4,
+   "z": "sort"
+  },
+  {
+   "kind": "text",
+   "at": [
+    651,
+    580
+   ],
+   "text": "커피",
+   "color": "board",
+   "size": 10
+  }
+ ],
+ "nodes": {
+  "desk-1": [
+   140,
+   196
+  ],
+  "desk-2": [
+   304,
+   196
+  ],
+  "desk-3": [
+   468,
+   196
+  ],
+  "ds-1": [
+   218,
+   196
+  ],
+  "ds-2": [
+   382,
+   196
+  ],
+  "ds-3": [
+   546,
+   196
+  ],
+  "c-1": [
+   218,
+   300
+  ],
+  "c-2": [
+   382,
+   300
+  ],
+  "c-3": [
+   546,
+   300
+  ],
+  "h-4": [
+   566,
+   300
+  ],
+  "h-5": [
+   566,
+   500
+  ],
+  "door-m": [
+   612,
+   300
+  ],
+  "m-in": [
+   648,
+   300
+  ],
+  "m-tl": [
+   648,
+   222
+  ],
+  "meet-1": [
+   700,
+   222
+  ],
+  "meet-2": [
+   774,
+   222
+  ],
+  "meet-3": [
+   848,
+   222
+  ],
+  "meet-4": [
+   700,
+   316
+  ],
+  "meet-5": [
+   774,
+   316
+  ],
+  "meet-6": [
+   848,
+   316
+  ],
+  "door-l": [
+   612,
+   500
+  ],
+  "l-in": [
+   648,
+   500
+  ],
+  "lounge-1": [
+   710,
+   505
+  ],
+  "lounge-2": [
+   780,
+   505
+  ],
+  "lounge-3": [
+   850,
+   505
+  ]
+ },
+ "edges": [
+  [
+   "desk-1",
+   "ds-1"
+  ],
+  [
+   "desk-2",
+   "ds-2"
+  ],
+  [
+   "desk-3",
+   "ds-3"
+  ],
+  [
+   "ds-1",
+   "c-1"
+  ],
+  [
+   "ds-2",
+   "c-2"
+  ],
+  [
+   "ds-3",
+   "c-3"
+  ],
+  [
+   "c-1",
+   "c-2"
+  ],
+  [
+   "c-2",
+   "c-3"
+  ],
+  [
+   "c-3",
+   "h-4"
+  ],
+  [
+   "h-4",
+   "door-m"
+  ],
+  [
+   "door-m",
+   "m-in"
+  ],
+  [
+   "m-in",
+   "m-tl"
+  ],
+  [
+   "m-tl",
+   "meet-1"
+  ],
+  [
+   "meet-1",
+   "meet-2"
+  ],
+  [
+   "meet-2",
+   "meet-3"
+  ],
+  [
+   "m-in",
+   "meet-4"
+  ],
+  [
+   "meet-4",
+   "meet-5"
+  ],
+  [
+   "meet-5",
+   "meet-6"
+  ],
+  [
+   "h-4",
+   "h-5"
+  ],
+  [
+   "h-5",
+   "door-l"
+  ],
+  [
+   "door-l",
+   "l-in"
+  ],
+  [
+   "l-in",
+   "lounge-1"
+  ],
+  [
+   "lounge-1",
+   "lounge-2"
+  ],
+  [
+   "lounge-2",
+   "lounge-3"
+  ]
+ ],
+ "desks": [
+  {
+   "id": "desk-1",
+   "seat": "desk-1",
+   "nameplate": [
+    140,
+    222
+   ]
+  },
+  {
+   "id": "desk-2",
+   "seat": "desk-2",
+   "nameplate": [
+    304,
+    222
+   ]
+  },
+  {
+   "id": "desk-3",
+   "seat": "desk-3",
+   "nameplate": [
+    468,
+    222
+   ]
+  }
+ ],
+ "meetingSeats": [
+  "meet-1",
+  "meet-3",
+  "meet-4",
+  "meet-6",
+  "meet-2"
+ ],
+ "recorderSeat": "meet-5",
+ "loungeSpots": [
+  "lounge-1",
+  "lounge-2",
+  "lounge-3"
+ ]
+}

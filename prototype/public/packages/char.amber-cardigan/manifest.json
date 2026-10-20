@@ -1,0 +1,204 @@
+{
+  "schema": "together.character/1",
+  "id": "char.amber-cardigan",
+  "version": "1.0.0",
+  "engine": ">=1.0 <2.0",
+  "name": "앰버 카디건",
+  "author": "Together 시제품",
+  "license": "LICENSE",
+  "shapes": {
+    "size": [
+      40,
+      60
+    ],
+    "skin": "#f1c49b",
+    "hair": "#6b3f24",
+    "hairStyle": "bun",
+    "body": "#d9822b",
+    "accent": "#fff1de",
+    "legs": "#4a3b33",
+    "accessory": "glasses",
+    "accessoryColor": "#2b2b2b",
+    "outline": "#2a2a2a"
+  },
+  "poses": [
+    {
+      "bob": 0,
+      "arms": "down",
+      "eyes": "open",
+      "mouth": "closed"
+    },
+    {
+      "bob": -1,
+      "arms": "down",
+      "eyes": "open",
+      "mouth": "closed"
+    },
+    {
+      "bob": 0,
+      "arms": "down",
+      "eyes": "closed",
+      "mouth": "closed"
+    },
+    {
+      "arms": "type",
+      "eyes": "look",
+      "mouth": "closed"
+    },
+    {
+      "arms": "type",
+      "eyes": "look",
+      "mouth": "closed",
+      "bob": -1
+    },
+    {
+      "legs": "stepL",
+      "bob": -2
+    },
+    {
+      "legs": "stand",
+      "bob": 0
+    },
+    {
+      "legs": "stepR",
+      "bob": -2
+    },
+    {
+      "arms": "wave",
+      "mouth": "open"
+    },
+    {
+      "arms": "up",
+      "mouth": "smile",
+      "bob": -1
+    },
+    {
+      "arms": "cross",
+      "eyes": "half"
+    },
+    {
+      "arms": "cross",
+      "eyes": "open",
+      "bob": -1
+    },
+    {
+      "arms": "hold",
+      "eyes": "look"
+    },
+    {
+      "arms": "hold",
+      "eyes": "look",
+      "tilt": 0.06
+    },
+    {
+      "arms": "down",
+      "mouth": "flat",
+      "eyes": "half",
+      "tilt": -0.06
+    },
+    {
+      "arms": "up",
+      "mouth": "smile",
+      "bob": -3
+    },
+    {
+      "arms": "down",
+      "eyes": "closed",
+      "bob": 1,
+      "mouth": "flat"
+    }
+  ],
+  "directions": [
+    "down",
+    "up"
+  ],
+  "motions": {
+    "idle": {
+      "frames": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "fps": 2,
+      "loop": true
+    },
+    "work.desk": {
+      "frames": [
+        3,
+        4
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "frames": {
+        "down": [
+          5,
+          6,
+          7,
+          6
+        ],
+        "up": [
+          5,
+          6,
+          7,
+          6
+        ]
+      },
+      "fps": 8,
+      "loop": true
+    },
+    "meeting.speak": {
+      "frames": [
+        8,
+        9
+      ],
+      "fps": 3,
+      "loop": true
+    },
+    "meeting.listen": {
+      "frames": [
+        10,
+        11
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "review": {
+      "frames": [
+        12,
+        13
+      ],
+      "fps": 2,
+      "loop": true
+    },
+    "blocked": {
+      "frames": [
+        14
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "done": {
+      "frames": [
+        15,
+        0
+      ],
+      "fps": 2,
+      "loop": false
+    },
+    "rest": {
+      "frames": [
+        16
+      ],
+      "fps": 1,
+      "loop": true
+    }
+  },
+  "fallbacks": {},
+  "files": [
+    "manifest.json",
+    "LICENSE"
+  ]
+}

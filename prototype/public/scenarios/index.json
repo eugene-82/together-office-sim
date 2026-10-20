@@ -1,0 +1,6 @@
+{
+  "scenarios": [
+    { "id": "s15-budget-report", "file": "s15-budget-report.json", "title": "15장 종단 예시 — 월별 지출 리포트" },
+    { "id": "demo-states", "file": "demo-states.json", "title": "상태 데모 — 차단·휴식·일시정지·거부" }
+  ]
+}

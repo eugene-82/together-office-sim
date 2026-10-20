@@ -1,0 +1,3309 @@
+{
+  "schema": "together.scenario/1",
+  "id": "s15-budget-report",
+  "title": "15장 종단 예시 — 월별 지출 리포트",
+  "description": "설계서 15장: 사장 목표 입력(14:00)부터 첫 결과물 확인과 수정 요청(14:31)까지. 모든 이벤트는 가짜이며 실제 도구 연동 결과가 아니다.",
+  "fake": true,
+  "events": [
+    {
+      "ts": "2026-10-20T14:00:00+09:00",
+      "type": "employee.connection_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "ready",
+        "detail": "Codex 세션 준비됨"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:00+09:00",
+      "type": "employee.connection_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "ready",
+        "detail": "Claude Code 세션 준비됨"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:00+09:00",
+      "type": "employee.connection_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "ready",
+        "detail": "Antigravity 2.0 세션 준비됨(가정: 연동 확인됨)"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:00+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "idle",
+        "detail": "대기 중"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:00+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "idle",
+        "detail": "대기 중"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:00+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "idle",
+        "detail": "대기 중"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:00+09:00",
+      "type": "boss.goal_set",
+      "source": "boss",
+      "actor": "boss",
+      "evidence_level": "T0",
+      "payload": {
+        "goal_id": "G-1",
+        "text": "월별 지출 합계를 막대 차트로 보여주는 리포트 페이지를 추가해줘. 새 라이브러리는 되도록 쓰지 말고."
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:00+09:00",
+      "type": "memory.recorded",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "id": "MEM-8",
+        "kind": "goal",
+        "content": "월별 지출 합계 막대 차트 리포트 페이지 추가",
+        "source": "boss_input:G-1",
+        "source_level": "T0"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:00+09:00",
+      "type": "memory.recorded",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "id": "MEM-9",
+        "kind": "preference",
+        "content": "신규 npm 의존성은 최소화한다",
+        "source": "boss_input:G-1",
+        "source_level": "T0"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:01+09:00",
+      "type": "checkpoint.created",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "checkpoint_id": "CP0",
+        "reason": "목표 시작 전"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:01+09:00",
+      "type": "company.run_state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "state": "running",
+        "reason": "사장 시작"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:02+09:00",
+      "type": "meeting.called",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "meeting_id": "M-1",
+        "kind": "kickoff",
+        "topic": "월별 지출 리포트 페이지 — 시작 회의",
+        "topic_key": "reports.monthly-chart",
+        "related_tasks": [],
+        "participants": [
+          {
+            "employee_id": "emp_gpt",
+            "role": "participant"
+          },
+          {
+            "employee_id": "emp_claude",
+            "role": "participant"
+          },
+          {
+            "employee_id": "emp_gemini",
+            "role": "recorder"
+          }
+        ],
+        "limits": {
+          "utterances": 4,
+          "confirmations": 2,
+          "minutes": 10
+        }
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:02+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "meeting",
+        "sub": "listening",
+        "meeting_id": "M-1",
+        "detail": "시작 회의 참석"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:02+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "meeting",
+        "sub": "listening",
+        "meeting_id": "M-1",
+        "detail": "시작 회의 참석"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:02+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "meeting",
+        "sub": "listening",
+        "meeting_id": "M-1",
+        "detail": "시작 회의 기록"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:02+09:00",
+      "type": "meeting.started",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "meeting_id": "M-1"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:02+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_m1_u1",
+        "task_id": null,
+        "employee_id": "emp_gpt",
+        "purpose": "meeting.utterance",
+        "state": "sent",
+        "read_only": true
+      },
+      "dispatch_id": "dp_m1_u1"
+    },
+    {
+      "ts": "2026-10-20T14:00:02+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "meeting",
+        "sub": "speaking",
+        "meeting_id": "M-1",
+        "detail": "차트 라이브러리·업무안"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:04+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_m1_u1",
+        "task_id": null,
+        "employee_id": "emp_gpt",
+        "purpose": "meeting.utterance",
+        "state": "acknowledged"
+      },
+      "dispatch_id": "dp_m1_u1"
+    },
+    {
+      "ts": "2026-10-20T14:00:50+09:00",
+      "type": "meeting.utterance",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E3",
+      "payload": {
+        "meeting_id": "M-1",
+        "utterance_id": "U-1",
+        "speaker": "emp_gpt",
+        "order": 1,
+        "parsed": true,
+        "body": {
+          "position": "package.json에 recharts가 이미 있음 → recharts로 월별 막대 차트 구현 제안",
+          "rationale": [
+            "package.json dependencies에 recharts 존재",
+            "신규 의존성 없음(사장 선호 MEM-9)"
+          ],
+          "proposals": [
+            {
+              "task": "T-1 월별 집계 함수",
+              "owner": "GPT",
+              "reviewer": "Claude",
+              "acceptance": [
+                "단위 테스트 추가·통과",
+                "빈 배열 → 빈 결과"
+              ]
+            },
+            {
+              "task": "T-2 리포트 페이지·차트",
+              "owner": "Claude",
+              "reviewer": "GPT"
+            },
+            {
+              "task": "T-3 라우트 연결",
+              "owner": "GPT",
+              "reviewer": "Claude"
+            }
+          ],
+          "issues": [
+            {
+              "id": "I-1",
+              "topic": "차트 라이브러리",
+              "stance": "new"
+            }
+          ],
+          "needs_boss": false
+        }
+      },
+      "dispatch_id": "dp_m1_u1"
+    },
+    {
+      "ts": "2026-10-20T14:00:50+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_m1_u1",
+        "task_id": null,
+        "employee_id": "emp_gpt",
+        "purpose": "meeting.utterance",
+        "state": "completed"
+      },
+      "dispatch_id": "dp_m1_u1"
+    },
+    {
+      "ts": "2026-10-20T14:00:50+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "meeting",
+        "sub": "listening",
+        "meeting_id": "M-1",
+        "detail": "시작 회의 참석"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:00:51+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_m1_u2",
+        "task_id": null,
+        "employee_id": "emp_claude",
+        "purpose": "meeting.utterance",
+        "state": "sent",
+        "read_only": true
+      },
+      "dispatch_id": "dp_m1_u2"
+    },
+    {
+      "ts": "2026-10-20T14:00:51+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "meeting",
+        "sub": "speaking",
+        "meeting_id": "M-1",
+        "detail": "업무 순서·완료 기준 검토"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:01:45+09:00",
+      "type": "meeting.utterance",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E3",
+      "payload": {
+        "meeting_id": "M-1",
+        "utterance_id": "U-2",
+        "speaker": "emp_claude",
+        "order": 2,
+        "parsed": true,
+        "body": {
+          "position": "recharts 사용에 동의. T-2가 T-1에 의존하므로 순서 지정 필요, 완료 기준 보강 제안",
+          "rationale": [
+            "T-2 차트는 monthlyTotals() 결과를 입력으로 씀",
+            "금액 0인 달·원화 형식 처리 기준이 없음"
+          ],
+          "proposals": [
+            {
+              "task": "T-2 완료 기준 추가",
+              "acceptance": [
+                "원화 형식 표시",
+                "금액 0인 달도 표시(빈 데이터 처리)"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "I-1",
+              "topic": "차트 라이브러리",
+              "stance": "agree"
+            },
+            {
+              "id": "I-2",
+              "topic": "완료 기준(빈 데이터·통화 형식)",
+              "stance": "new"
+            }
+          ],
+          "needs_boss": false
+        }
+      },
+      "dispatch_id": "dp_m1_u2"
+    },
+    {
+      "ts": "2026-10-20T14:01:45+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_m1_u2",
+        "task_id": null,
+        "employee_id": "emp_claude",
+        "purpose": "meeting.utterance",
+        "state": "completed"
+      },
+      "dispatch_id": "dp_m1_u2"
+    },
+    {
+      "ts": "2026-10-20T14:01:45+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "meeting",
+        "sub": "listening",
+        "meeting_id": "M-1",
+        "detail": "시작 회의 참석"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:01:46+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_m1_u3",
+        "task_id": null,
+        "employee_id": "emp_gpt",
+        "purpose": "meeting.utterance",
+        "state": "sent",
+        "read_only": true
+      },
+      "dispatch_id": "dp_m1_u3"
+    },
+    {
+      "ts": "2026-10-20T14:01:46+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "meeting",
+        "sub": "speaking",
+        "meeting_id": "M-1",
+        "detail": "완료 기준·순서 응답"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:02:30+09:00",
+      "type": "meeting.utterance",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E3",
+      "payload": {
+        "meeting_id": "M-1",
+        "utterance_id": "U-3",
+        "speaker": "emp_gpt",
+        "order": 3,
+        "parsed": true,
+        "body": {
+          "position": "I-2 동의. T-3는 T-2 완료 후 진행",
+          "rationale": [
+            "App.tsx는 직렬 슬롯 파일",
+            "T-3는 T-2 페이지가 있어야 연결 가능"
+          ],
+          "proposals": [
+            {
+              "task": "T-3 라우트 연결",
+              "owner": "GPT",
+              "reviewer": "Claude",
+              "acceptance": [
+                "/reports 접근 가능",
+                "기존 테스트 통과"
+              ]
+            }
+          ],
+          "issues": [
+            {
+              "id": "I-1",
+              "topic": "차트 라이브러리",
+              "stance": "agree"
+            },
+            {
+              "id": "I-2",
+              "topic": "완료 기준(빈 데이터·통화 형식)",
+              "stance": "agree"
+            }
+          ],
+          "needs_boss": false
+        }
+      },
+      "dispatch_id": "dp_m1_u3"
+    },
+    {
+      "ts": "2026-10-20T14:02:30+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_m1_u3",
+        "task_id": null,
+        "employee_id": "emp_gpt",
+        "purpose": "meeting.utterance",
+        "state": "completed"
+      },
+      "dispatch_id": "dp_m1_u3"
+    },
+    {
+      "ts": "2026-10-20T14:02:30+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "meeting",
+        "sub": "listening",
+        "meeting_id": "M-1",
+        "detail": "시작 회의 참석"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:02:31+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_m1_u4",
+        "task_id": null,
+        "employee_id": "emp_claude",
+        "purpose": "meeting.utterance",
+        "state": "sent",
+        "read_only": true
+      },
+      "dispatch_id": "dp_m1_u4"
+    },
+    {
+      "ts": "2026-10-20T14:02:31+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "meeting",
+        "sub": "speaking",
+        "meeting_id": "M-1",
+        "detail": "최종 입장"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:03:10+09:00",
+      "type": "meeting.utterance",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E3",
+      "payload": {
+        "meeting_id": "M-1",
+        "utterance_id": "U-4",
+        "speaker": "emp_claude",
+        "order": 4,
+        "parsed": true,
+        "body": {
+          "position": "전 쟁점 동의",
+          "rationale": [
+            "업무 3건·의존·완료 기준 합의됨"
+          ],
+          "proposals": [],
+          "issues": [
+            {
+              "id": "I-1",
+              "topic": "차트 라이브러리",
+              "stance": "agree"
+            },
+            {
+              "id": "I-2",
+              "topic": "완료 기준(빈 데이터·통화 형식)",
+              "stance": "agree"
+            }
+          ],
+          "needs_boss": false
+        }
+      },
+      "dispatch_id": "dp_m1_u4"
+    },
+    {
+      "ts": "2026-10-20T14:03:10+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_m1_u4",
+        "task_id": null,
+        "employee_id": "emp_claude",
+        "purpose": "meeting.utterance",
+        "state": "completed"
+      },
+      "dispatch_id": "dp_m1_u4"
+    },
+    {
+      "ts": "2026-10-20T14:03:10+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "meeting",
+        "sub": "listening",
+        "meeting_id": "M-1",
+        "detail": "시작 회의 참석"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:03:11+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_m1_dr",
+        "task_id": null,
+        "employee_id": "emp_gemini",
+        "purpose": "meeting.utterance",
+        "state": "sent",
+        "read_only": true
+      },
+      "dispatch_id": "dp_m1_dr"
+    },
+    {
+      "ts": "2026-10-20T14:03:11+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "meeting",
+        "sub": "speaking",
+        "meeting_id": "M-1",
+        "detail": "결정 초안 작성"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:03:30+09:00",
+      "type": "meeting.decision_drafted",
+      "source": "adapter:antigravity",
+      "actor": "emp_gemini",
+      "evidence_level": "E3",
+      "payload": {
+        "meeting_id": "M-1",
+        "drafter": "emp_gemini",
+        "decisions": [
+          {
+            "decision_id": "D-1",
+            "content": "recharts 사용(신규 의존성 없음)",
+            "rationale": "package.json에 이미 존재, 사장 선호 MEM-9",
+            "source_utterances": [
+              "U-1",
+              "U-2"
+            ]
+          },
+          {
+            "decision_id": "D-2",
+            "content": "업무 3건 T-1 → T-2 → T-3 순차, 담당·검토·완료 기준 확정",
+            "rationale": "T-2는 T-1 결과 사용, App.tsx 직렬 슬롯",
+            "source_utterances": [
+              "U-1",
+              "U-2",
+              "U-3",
+              "U-4"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      "dispatch_id": "dp_m1_dr"
+    },
+    {
+      "ts": "2026-10-20T14:03:30+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:antigravity",
+      "actor": "emp_gemini",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_m1_dr",
+        "task_id": null,
+        "employee_id": "emp_gemini",
+        "purpose": "meeting.utterance",
+        "state": "completed"
+      },
+      "dispatch_id": "dp_m1_dr"
+    },
+    {
+      "ts": "2026-10-20T14:03:30+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "meeting",
+        "sub": "listening",
+        "meeting_id": "M-1",
+        "detail": "시작 회의 기록"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:03:31+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_m1_c1",
+        "task_id": null,
+        "employee_id": "emp_gpt",
+        "purpose": "meeting.confirm",
+        "state": "sent",
+        "read_only": true
+      },
+      "dispatch_id": "dp_m1_c1"
+    },
+    {
+      "ts": "2026-10-20T14:03:31+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "meeting",
+        "sub": "speaking",
+        "meeting_id": "M-1",
+        "detail": "결정 초안 확인"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:03:42+09:00",
+      "type": "meeting.confirmation",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E3",
+      "payload": {
+        "meeting_id": "M-1",
+        "speaker": "emp_gpt",
+        "accurate": true,
+        "note": "초안이 내 발언을 정확히 반영함"
+      },
+      "dispatch_id": "dp_m1_c1"
+    },
+    {
+      "ts": "2026-10-20T14:03:42+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "meeting",
+        "sub": "listening",
+        "meeting_id": "M-1",
+        "detail": "시작 회의 참석"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:03:43+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_m1_c2",
+        "task_id": null,
+        "employee_id": "emp_claude",
+        "purpose": "meeting.confirm",
+        "state": "sent",
+        "read_only": true
+      },
+      "dispatch_id": "dp_m1_c2"
+    },
+    {
+      "ts": "2026-10-20T14:03:43+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "meeting",
+        "sub": "speaking",
+        "meeting_id": "M-1",
+        "detail": "결정 초안 확인"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:03:54+09:00",
+      "type": "meeting.confirmation",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E3",
+      "payload": {
+        "meeting_id": "M-1",
+        "speaker": "emp_claude",
+        "accurate": true,
+        "note": "정확함"
+      },
+      "dispatch_id": "dp_m1_c2"
+    },
+    {
+      "ts": "2026-10-20T14:04:00+09:00",
+      "type": "meeting.decision_recorded",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "meeting_id": "M-1",
+        "decision_id": "D-1",
+        "content": "recharts 사용(신규 의존성 없음)",
+        "rationale": "package.json에 이미 존재, 사장 선호 MEM-9",
+        "topic_key": "reports.chart-library",
+        "source_utterances": [
+          "U-1",
+          "U-2"
+        ],
+        "alternatives": [
+          {
+            "option": "차트 직접 구현",
+            "rejected_because": "이미 있는 의존성으로 충분"
+          }
+        ]
+      }
+    },
+    {
+      "ts": "2026-10-20T14:04:00+09:00",
+      "type": "meeting.decision_recorded",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "meeting_id": "M-1",
+        "decision_id": "D-2",
+        "content": "업무 3건 T-1 → T-2 → T-3 순차, 담당·검토·완료 기준 확정",
+        "rationale": "T-2는 T-1 결과 사용, App.tsx 직렬 슬롯",
+        "topic_key": "reports.monthly-chart",
+        "source_utterances": [
+          "U-1",
+          "U-2",
+          "U-3",
+          "U-4"
+        ]
+      }
+    },
+    {
+      "ts": "2026-10-20T14:04:00+09:00",
+      "type": "meeting.ended",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "meeting_id": "M-1",
+        "outcome": "agreed",
+        "duration_s": 238
+      }
+    },
+    {
+      "ts": "2026-10-20T14:04:00+09:00",
+      "type": "task.created",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task": {
+          "id": "T-1",
+          "title": "월별 집계 함수",
+          "owner": "emp_gpt",
+          "reviewer": "emp_claude",
+          "decision": "D-2",
+          "depends_on": [],
+          "criteria": [
+            {
+              "id": "AC-1",
+              "text": "단위 테스트 추가·통과 (npm test)",
+              "verify": "command:test"
+            },
+            {
+              "id": "AC-2",
+              "text": "빈 배열 → 빈 결과",
+              "verify": "command:test"
+            }
+          ],
+          "leases": [
+            {
+              "path": "src/lib/aggregate.ts",
+              "mode": "write"
+            },
+            {
+              "path": "src/lib/aggregate.test.ts",
+              "mode": "write"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ts": "2026-10-20T14:04:00+09:00",
+      "type": "task.created",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task": {
+          "id": "T-2",
+          "title": "리포트 페이지·차트",
+          "owner": "emp_claude",
+          "reviewer": "emp_gpt",
+          "decision": "D-2",
+          "depends_on": [
+            "T-1"
+          ],
+          "criteria": [
+            {
+              "id": "AC-3",
+              "text": "/reports에 차트 렌더 (미리보기 확인)",
+              "verify": "manual_preview"
+            },
+            {
+              "id": "AC-4",
+              "text": "원화 형식 + 금액 0인 달 표시",
+              "verify": "review"
+            }
+          ],
+          "leases": [
+            {
+              "path": "src/pages/Reports.tsx",
+              "mode": "write"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ts": "2026-10-20T14:04:00+09:00",
+      "type": "task.created",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task": {
+          "id": "T-3",
+          "title": "라우트 연결",
+          "owner": "emp_gpt",
+          "reviewer": "emp_claude",
+          "decision": "D-2",
+          "depends_on": [
+            "T-2"
+          ],
+          "criteria": [
+            {
+              "id": "AC-5",
+              "text": "/reports 접근 가능 + 기존 테스트 통과",
+              "verify": "command:test"
+            }
+          ],
+          "leases": [
+            {
+              "path": "src/App.tsx",
+              "mode": "write",
+              "serial_slot": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ts": "2026-10-20T14:04:01+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "idle",
+        "detail": "회의록 정리 완료 · 다음 보고 14:05"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:04:01+09:00",
+      "type": "lease.granted",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "lease_id": "L-1",
+        "task_id": "T-1",
+        "owner": "emp_gpt",
+        "path": "src/lib/aggregate.ts",
+        "mode": "write",
+        "ttl_min": 15
+      }
+    },
+    {
+      "ts": "2026-10-20T14:04:01+09:00",
+      "type": "lease.granted",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "lease_id": "L-2",
+        "task_id": "T-1",
+        "owner": "emp_gpt",
+        "path": "src/lib/aggregate.test.ts",
+        "mode": "write",
+        "ttl_min": 15
+      }
+    },
+    {
+      "ts": "2026-10-20T14:04:02+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-1",
+        "from": "todo",
+        "to": "in_progress",
+        "reason": "의존 없음 + 담당자 가용 + 파일 예약 성공",
+        "evidence_ids": [],
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:04:02+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_t1",
+        "task_id": "T-1",
+        "employee_id": "emp_gpt",
+        "purpose": "task.implement",
+        "state": "sent",
+        "revision": 1
+      },
+      "dispatch_id": "dp_t1"
+    },
+    {
+      "ts": "2026-10-20T14:04:02+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "working",
+        "task_id": "T-1",
+        "detail": "월별 집계 함수 구현"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:04:02+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "idle",
+        "detail": "대기: T-1 완료 대기 (T-2 의존)"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:04:05+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_t1",
+        "task_id": "T-1",
+        "employee_id": "emp_gpt",
+        "purpose": "task.implement",
+        "state": "acknowledged",
+        "revision": 1
+      },
+      "dispatch_id": "dp_t1"
+    },
+    {
+      "ts": "2026-10-20T14:04:50+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "working",
+        "detail": "14:05 정기 보고 작성"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:05:00+09:00",
+      "type": "report.published",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "report_id": "R-1",
+        "kind": "regular",
+        "period_start": "2026-10-20T14:00:00+09:00",
+        "period_end": "2026-10-20T14:05:00+09:00",
+        "narrator": "emp_gemini",
+        "facts": {
+          "changed_files": [],
+          "task_transitions": [
+            {
+              "task_id": "T-1",
+              "from": "todo",
+              "to": "in_progress"
+            }
+          ],
+          "commands": [],
+          "in_progress": [
+            {
+              "task_id": "T-1",
+              "owner": "emp_gpt",
+              "note": "지시 전송 14:04, 파일 변경 아직 없음"
+            }
+          ],
+          "waiting": [
+            {
+              "task_id": "T-2",
+              "owner": "emp_claude",
+              "note": "T-1 의존"
+            },
+            {
+              "task_id": "T-3",
+              "owner": "emp_gpt",
+              "note": "T-2 의존"
+            }
+          ],
+          "approvals_pending": 0,
+          "incidents": [],
+          "next": [
+            "T-1 완료 후 Claude 검토, T-2 시작"
+          ],
+          "progress": [
+            "T-1 완료 기준 0/2 검증됨"
+          ]
+        },
+        "narrative": "시작 회의 완료(결정 2건: D-1, D-2). 업무 3건 생성. GPT가 T-1 월별 집계 함수를 진행 중입니다. 사장 판단 필요 사항 없음.",
+        "narrative_validated": true
+      }
+    },
+    {
+      "ts": "2026-10-20T14:05:01+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "idle",
+        "detail": "다음 보고 14:10"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:06:30+09:00",
+      "type": "tool.edit_reported",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E2",
+      "payload": {
+        "evidence_id": "EV-201",
+        "employee_id": "emp_gpt",
+        "path": "src/lib/aggregate.ts",
+        "change_id": "C-1",
+        "hash_before": "hC-1a",
+        "hash_after": "hC-1b"
+      },
+      "dispatch_id": "dp_t1"
+    },
+    {
+      "ts": "2026-10-20T14:06:31+09:00",
+      "type": "file.changed",
+      "source": "watcher",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "change_id": "C-1",
+        "evidence_id": "EV-202",
+        "path": "src/lib/aggregate.ts",
+        "hash_before": "hC-1a",
+        "hash_after": "hC-1b",
+        "author_status": "confirmed",
+        "author_id": "emp_gpt",
+        "author_evidence_id": "EV-201",
+        "context": {
+          "lease_holder": "emp_gpt",
+          "running_dispatch": "dp_t1"
+        },
+        "diff_summary": "+ export function monthlyTotals(entries) (+28줄)"
+      },
+      "dispatch_id": "dp_t1"
+    },
+    {
+      "ts": "2026-10-20T14:08:10+09:00",
+      "type": "tool.edit_reported",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E2",
+      "payload": {
+        "evidence_id": "EV-203",
+        "employee_id": "emp_gpt",
+        "path": "src/lib/aggregate.test.ts",
+        "change_id": "C-2",
+        "hash_before": "hC-2a",
+        "hash_after": "hC-2b"
+      },
+      "dispatch_id": "dp_t1"
+    },
+    {
+      "ts": "2026-10-20T14:08:11+09:00",
+      "type": "file.changed",
+      "source": "watcher",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "change_id": "C-2",
+        "evidence_id": "EV-204",
+        "path": "src/lib/aggregate.test.ts",
+        "hash_before": "hC-2a",
+        "hash_after": "hC-2b",
+        "author_status": "confirmed",
+        "author_id": "emp_gpt",
+        "author_evidence_id": "EV-203",
+        "context": {
+          "lease_holder": "emp_gpt",
+          "running_dispatch": "dp_t1"
+        },
+        "diff_summary": "+ 테스트 3개 (+41줄)"
+      },
+      "dispatch_id": "dp_t1"
+    },
+    {
+      "ts": "2026-10-20T14:09:00+09:00",
+      "type": "employee.claim",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E3",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "task_id": "T-1",
+        "text": "monthlyTotals() 추가, 테스트 3개",
+        "changed_files": [
+          "src/lib/aggregate.ts",
+          "src/lib/aggregate.test.ts"
+        ]
+      },
+      "dispatch_id": "dp_t1"
+    },
+    {
+      "ts": "2026-10-20T14:09:00+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_t1",
+        "task_id": "T-1",
+        "employee_id": "emp_gpt",
+        "purpose": "task.implement",
+        "state": "completed",
+        "revision": 1
+      },
+      "dispatch_id": "dp_t1"
+    },
+    {
+      "ts": "2026-10-20T14:09:02+09:00",
+      "type": "command.started",
+      "source": "runner",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "run_id": "RUN-1",
+        "command": "npm test",
+        "purpose": "test",
+        "task_id": "T-1",
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:09:20+09:00",
+      "type": "command.finished",
+      "source": "runner",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "run_id": "RUN-1",
+        "command": "npm test",
+        "exit_code": 0,
+        "summary": "종료 코드 0 · 테스트 15개 통과(추가 3개)",
+        "evidence_id": "EV-231"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:09:20+09:00",
+      "type": "task.criterion_updated",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-1",
+        "criterion_id": "AC-1",
+        "status": "verified",
+        "evidence_id": "EV-231",
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:09:20+09:00",
+      "type": "task.criterion_updated",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-1",
+        "criterion_id": "AC-2",
+        "status": "verified",
+        "evidence_id": "EV-231",
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:09:21+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-1",
+        "from": "in_progress",
+        "to": "in_review",
+        "reason": "작성자 완료 보고 + 변경 근거(E1) + Core 테스트 통과",
+        "evidence_ids": [
+          "EV-202",
+          "EV-204",
+          "EV-231"
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:09:21+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "done",
+        "task_id": "T-1",
+        "detail": "구현 완료(검토 대기)"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:09:22+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_r1",
+        "task_id": "T-1",
+        "employee_id": "emp_claude",
+        "purpose": "task.review",
+        "state": "sent",
+        "read_only": true,
+        "revision": 1
+      },
+      "dispatch_id": "dp_r1"
+    },
+    {
+      "ts": "2026-10-20T14:09:22+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "reviewing",
+        "task_id": "T-1",
+        "detail": "월별 집계 함수 검토"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:09:40+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "idle",
+        "detail": "대기: T-3 (T-2 완료 대기)"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:09:50+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "working",
+        "detail": "14:10 정기 보고 작성"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:10:00+09:00",
+      "type": "report.published",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "report_id": "R-2",
+        "kind": "regular",
+        "period_start": "2026-10-20T14:05:00+09:00",
+        "period_end": "2026-10-20T14:10:00+09:00",
+        "narrator": "emp_gemini",
+        "facts": {
+          "changed_files": [
+            {
+              "path": "src/lib/aggregate.ts",
+              "author": "emp_gpt",
+              "evidence_id": "EV-202"
+            },
+            {
+              "path": "src/lib/aggregate.test.ts",
+              "author": "emp_gpt",
+              "evidence_id": "EV-204"
+            }
+          ],
+          "task_transitions": [
+            {
+              "task_id": "T-1",
+              "from": "in_progress",
+              "to": "in_review"
+            }
+          ],
+          "commands": [
+            {
+              "command": "npm test",
+              "exit_code": 0,
+              "evidence_id": "EV-231"
+            }
+          ],
+          "in_progress": [
+            {
+              "task_id": "T-1",
+              "owner": "emp_gpt",
+              "note": "Claude 검토 중"
+            }
+          ],
+          "waiting": [
+            {
+              "task_id": "T-2",
+              "owner": "emp_claude",
+              "note": "T-1 의존"
+            },
+            {
+              "task_id": "T-3",
+              "owner": "emp_gpt",
+              "note": "T-2 의존"
+            }
+          ],
+          "approvals_pending": 0,
+          "incidents": [],
+          "next": [
+            "T-1 검토 승인 시 T-2 시작"
+          ],
+          "progress": [
+            "T-1 완료 기준 2/2 검증됨(검토 대기)"
+          ]
+        },
+        "narrative": "T-1 구현 완료(근거: 파일 2개 변경 EV-202·EV-204, npm test 통과 EV-231) → Claude 검토 중.",
+        "narrative_validated": true
+      }
+    },
+    {
+      "ts": "2026-10-20T14:10:01+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "idle",
+        "detail": "다음 보고 14:15"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:12:00+09:00",
+      "type": "review.submitted",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E3",
+      "payload": {
+        "task_id": "T-1",
+        "reviewer": "emp_claude",
+        "verdict": "approved",
+        "findings": [
+          {
+            "criterion_id": "AC-1",
+            "result": "met",
+            "note": "테스트 3개 확인",
+            "required": true
+          },
+          {
+            "criterion_id": "AC-2",
+            "result": "met",
+            "note": "빈 배열 처리 확인",
+            "required": true
+          },
+          {
+            "result": "met",
+            "note": "권장: monthlyTotals에 JSDoc 추가(필수 아님)",
+            "required": false
+          }
+        ],
+        "rework_count": 0,
+        "rework_limit": 2,
+        "revision": 1
+      },
+      "dispatch_id": "dp_r1"
+    },
+    {
+      "ts": "2026-10-20T14:12:00+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_r1",
+        "task_id": "T-1",
+        "employee_id": "emp_claude",
+        "purpose": "task.review",
+        "state": "completed",
+        "revision": 1
+      },
+      "dispatch_id": "dp_r1"
+    },
+    {
+      "ts": "2026-10-20T14:12:01+09:00",
+      "type": "lease.released",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "lease_id": "L-1",
+        "reason": "업무 완료"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:12:01+09:00",
+      "type": "lease.released",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "lease_id": "L-2",
+        "reason": "업무 완료"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:12:01+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-1",
+        "from": "in_review",
+        "to": "done",
+        "reason": "검토 승인 + 완료 기준 2/2 검증됨",
+        "evidence_ids": [
+          "EV-231"
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:12:02+09:00",
+      "type": "lease.granted",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "lease_id": "L-3",
+        "task_id": "T-2",
+        "owner": "emp_claude",
+        "path": "src/pages/Reports.tsx",
+        "mode": "write",
+        "ttl_min": 15
+      }
+    },
+    {
+      "ts": "2026-10-20T14:12:02+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-2",
+        "from": "todo",
+        "to": "in_progress",
+        "reason": "T-1 완료로 의존 충족 + 파일 예약 성공",
+        "evidence_ids": [],
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:12:02+09:00",
+      "type": "task.note_added",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-2",
+        "text": "지시 패킷에 GPT의 최근 변경 포함: monthlyTotals(entries): {month, total}[]"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:12:03+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_t2",
+        "task_id": "T-2",
+        "employee_id": "emp_claude",
+        "purpose": "task.implement",
+        "state": "sent",
+        "revision": 1
+      },
+      "dispatch_id": "dp_t2"
+    },
+    {
+      "ts": "2026-10-20T14:12:03+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "working",
+        "task_id": "T-2",
+        "detail": "리포트 페이지 구현"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:12:05+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_t2",
+        "task_id": "T-2",
+        "employee_id": "emp_claude",
+        "purpose": "task.implement",
+        "state": "acknowledged",
+        "revision": 1
+      },
+      "dispatch_id": "dp_t2"
+    },
+    {
+      "ts": "2026-10-20T14:14:30+09:00",
+      "type": "tool.edit_reported",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E2",
+      "payload": {
+        "evidence_id": "EV-241",
+        "employee_id": "emp_claude",
+        "path": "src/pages/Reports.tsx",
+        "change_id": "C-3",
+        "hash_before": "hC-3a",
+        "hash_after": "hC-3b"
+      },
+      "dispatch_id": "dp_t2"
+    },
+    {
+      "ts": "2026-10-20T14:14:31+09:00",
+      "type": "file.changed",
+      "source": "watcher",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "change_id": "C-3",
+        "evidence_id": "EV-242",
+        "path": "src/pages/Reports.tsx",
+        "hash_before": "hC-3a",
+        "hash_after": "hC-3b",
+        "author_status": "confirmed",
+        "author_id": "emp_claude",
+        "author_evidence_id": "EV-241",
+        "context": {
+          "lease_holder": "emp_claude",
+          "running_dispatch": "dp_t2"
+        },
+        "diff_summary": "+ Reports 페이지 골격 (+35줄)"
+      },
+      "dispatch_id": "dp_t2"
+    },
+    {
+      "ts": "2026-10-20T14:14:50+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "working",
+        "detail": "14:15 정기 보고 작성"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:15:00+09:00",
+      "type": "report.published",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "report_id": "R-3",
+        "kind": "regular",
+        "period_start": "2026-10-20T14:10:00+09:00",
+        "period_end": "2026-10-20T14:15:00+09:00",
+        "narrator": "emp_gemini",
+        "facts": {
+          "changed_files": [
+            {
+              "path": "src/pages/Reports.tsx",
+              "author": "emp_claude",
+              "evidence_id": "EV-242"
+            }
+          ],
+          "task_transitions": [
+            {
+              "task_id": "T-1",
+              "from": "in_review",
+              "to": "done"
+            },
+            {
+              "task_id": "T-2",
+              "from": "todo",
+              "to": "in_progress"
+            }
+          ],
+          "commands": [],
+          "in_progress": [
+            {
+              "task_id": "T-2",
+              "owner": "emp_claude",
+              "note": "파일 1개 변경"
+            }
+          ],
+          "waiting": [
+            {
+              "task_id": "T-3",
+              "owner": "emp_gpt",
+              "note": "T-2 의존"
+            }
+          ],
+          "approvals_pending": 0,
+          "incidents": [],
+          "next": [
+            "T-2 완료 후 GPT 검토"
+          ],
+          "progress": [
+            "T-1 완료 기준 2/2 검증됨 · 완료",
+            "T-2 완료 기준 0/2 검증됨"
+          ]
+        },
+        "narrative": "T-1 검토 승인 후 완료(EV-231). Claude가 T-2 리포트 페이지를 시작했습니다(변경 EV-242).",
+        "narrative_validated": true
+      }
+    },
+    {
+      "ts": "2026-10-20T14:15:01+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "idle",
+        "detail": "다음 보고 14:20"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:16:10+09:00",
+      "type": "file.changed",
+      "source": "watcher",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "change_id": "C-4",
+        "evidence_id": "EV-251",
+        "path": "src/pages/Reports.tsx",
+        "hash_before": "hC-4a",
+        "hash_after": "hC-4b",
+        "author_status": "unknown",
+        "context": {
+          "lease_holder": "emp_claude",
+          "running_dispatch": "dp_t2"
+        },
+        "diff_summary": "제목 문구 '월별 리포트' → '월별 지출 리포트'"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:16:11+09:00",
+      "type": "notification.raised",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "notification_id": "N-1",
+        "level": "warn",
+        "title": "예약 파일의 미확인 변경",
+        "body": "Reports.tsx(Claude 예약)에 작성자가 확인되지 않은 변경 1건",
+        "related": {
+          "task_id": "T-2",
+          "change_id": "C-4"
+        }
+      }
+    },
+    {
+      "ts": "2026-10-20T14:16:40+09:00",
+      "type": "file.author_marked",
+      "source": "boss",
+      "actor": "boss",
+      "evidence_level": "T0",
+      "payload": {
+        "change_id": "C-4",
+        "author_status": "boss_marked"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:16:41+09:00",
+      "type": "task.note_added",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-2",
+        "text": "Claude 다음 턴에 전달: 사장이 제목을 수정함(C-4 diff), 유지할 것"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:19:30+09:00",
+      "type": "tool.edit_reported",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E2",
+      "payload": {
+        "evidence_id": "EV-261",
+        "employee_id": "emp_claude",
+        "path": "src/pages/Reports.tsx",
+        "change_id": "C-5",
+        "hash_before": "hC-5a",
+        "hash_after": "hC-5b"
+      },
+      "dispatch_id": "dp_t2"
+    },
+    {
+      "ts": "2026-10-20T14:19:31+09:00",
+      "type": "file.changed",
+      "source": "watcher",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "change_id": "C-5",
+        "evidence_id": "EV-262",
+        "path": "src/pages/Reports.tsx",
+        "hash_before": "hC-5a",
+        "hash_after": "hC-5b",
+        "author_status": "confirmed",
+        "author_id": "emp_claude",
+        "author_evidence_id": "EV-261",
+        "context": {
+          "lease_holder": "emp_claude",
+          "running_dispatch": "dp_t2"
+        },
+        "diff_summary": "+ BarChart·원화 포맷터 (+52줄, 사장 수정 제목 유지)"
+      },
+      "dispatch_id": "dp_t2"
+    },
+    {
+      "ts": "2026-10-20T14:19:50+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "working",
+        "detail": "14:20 정기 보고 작성"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:20:00+09:00",
+      "type": "report.published",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "report_id": "R-4",
+        "kind": "regular",
+        "period_start": "2026-10-20T14:15:00+09:00",
+        "period_end": "2026-10-20T14:20:00+09:00",
+        "narrator": "emp_gemini",
+        "facts": {
+          "changed_files": [
+            {
+              "path": "src/pages/Reports.tsx",
+              "author": "boss_marked",
+              "evidence_id": "EV-251"
+            },
+            {
+              "path": "src/pages/Reports.tsx",
+              "author": "emp_claude",
+              "evidence_id": "EV-262"
+            }
+          ],
+          "task_transitions": [],
+          "commands": [],
+          "in_progress": [
+            {
+              "task_id": "T-2",
+              "owner": "emp_claude",
+              "note": "마지막 파일 변경 14:19"
+            }
+          ],
+          "waiting": [
+            {
+              "task_id": "T-3",
+              "owner": "emp_gpt",
+              "note": "T-2 의존"
+            }
+          ],
+          "approvals_pending": 0,
+          "incidents": [
+            "14:16 Reports.tsx(Claude 예약)에 작성자 미확인 변경 1건 → 사장이 \"내가 수정함\" 표시"
+          ],
+          "next": [
+            "T-2 완료 보고 후 Core 테스트, GPT 검토"
+          ],
+          "progress": [
+            "T-2 완료 기준 0/2 검증됨"
+          ]
+        },
+        "narrative": "T-2 진행 중(변경 EV-262). 14:16 사장 변경(EV-251)은 유지하도록 Claude에게 전달했습니다.",
+        "narrative_validated": true
+      }
+    },
+    {
+      "ts": "2026-10-20T14:20:01+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "idle",
+        "detail": "다음 보고 14:25"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:20:30+09:00",
+      "type": "employee.claim",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E3",
+      "payload": {
+        "employee_id": "emp_claude",
+        "task_id": "T-2",
+        "text": "Reports.tsx에 월별 BarChart와 원화 포맷 추가",
+        "changed_files": [
+          "src/pages/Reports.tsx"
+        ]
+      },
+      "dispatch_id": "dp_t2"
+    },
+    {
+      "ts": "2026-10-20T14:20:30+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_t2",
+        "task_id": "T-2",
+        "employee_id": "emp_claude",
+        "purpose": "task.implement",
+        "state": "completed",
+        "revision": 1
+      },
+      "dispatch_id": "dp_t2"
+    },
+    {
+      "ts": "2026-10-20T14:20:32+09:00",
+      "type": "command.started",
+      "source": "runner",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "run_id": "RUN-2",
+        "command": "npm test",
+        "purpose": "test",
+        "task_id": "T-2",
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:20:50+09:00",
+      "type": "command.finished",
+      "source": "runner",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "run_id": "RUN-2",
+        "command": "npm test",
+        "exit_code": 0,
+        "summary": "종료 코드 0 · 테스트 15개 통과",
+        "evidence_id": "EV-271"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:20:51+09:00",
+      "type": "task.criterion_updated",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-2",
+        "criterion_id": "AC-3",
+        "status": "needs_boss",
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:20:51+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-2",
+        "from": "in_progress",
+        "to": "in_review",
+        "reason": "작성자 완료 보고 + 변경 근거(E1) + Core 테스트 통과",
+        "evidence_ids": [
+          "EV-242",
+          "EV-262",
+          "EV-271"
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:20:51+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "done",
+        "task_id": "T-2",
+        "detail": "구현 완료(검토 대기)"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:20:52+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_r2",
+        "task_id": "T-2",
+        "employee_id": "emp_gpt",
+        "purpose": "task.review",
+        "state": "sent",
+        "read_only": true,
+        "revision": 1
+      },
+      "dispatch_id": "dp_r2"
+    },
+    {
+      "ts": "2026-10-20T14:20:52+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "reviewing",
+        "task_id": "T-2",
+        "detail": "리포트 페이지 검토"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:21:15+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "idle",
+        "detail": "대기: T-2 검토 결과 대기"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:22:30+09:00",
+      "type": "review.submitted",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E3",
+      "payload": {
+        "task_id": "T-2",
+        "reviewer": "emp_gpt",
+        "verdict": "rejected",
+        "findings": [
+          {
+            "criterion_id": "AC-4",
+            "result": "unmet",
+            "note": "금액 0인 달이 차트에서 누락됨(기준 '빈 데이터 처리' 미충족)",
+            "required": true
+          }
+        ],
+        "rework_count": 1,
+        "rework_limit": 2,
+        "revision": 1
+      },
+      "dispatch_id": "dp_r2"
+    },
+    {
+      "ts": "2026-10-20T14:22:30+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_r2",
+        "task_id": "T-2",
+        "employee_id": "emp_gpt",
+        "purpose": "task.review",
+        "state": "completed",
+        "revision": 1
+      },
+      "dispatch_id": "dp_r2"
+    },
+    {
+      "ts": "2026-10-20T14:22:31+09:00",
+      "type": "task.criterion_updated",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-2",
+        "criterion_id": "AC-4",
+        "status": "failed",
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:22:31+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-2",
+        "from": "in_review",
+        "to": "in_progress",
+        "reason": "검토 반려(재작업 1/2)",
+        "evidence_ids": [],
+        "rework_count": 1,
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:22:32+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_t2b",
+        "task_id": "T-2",
+        "employee_id": "emp_claude",
+        "purpose": "task.rework",
+        "state": "sent",
+        "revision": 2
+      },
+      "dispatch_id": "dp_t2b"
+    },
+    {
+      "ts": "2026-10-20T14:22:32+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "working",
+        "task_id": "T-2",
+        "detail": "재작업(1/2): 금액 0인 달 표시"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:22:32+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "idle",
+        "detail": "대기: T-3 (T-2 완료 대기)"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:24:10+09:00",
+      "type": "tool.edit_reported",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E2",
+      "payload": {
+        "evidence_id": "EV-281",
+        "employee_id": "emp_claude",
+        "path": "src/pages/Reports.tsx",
+        "change_id": "C-6",
+        "hash_before": "hC-6a",
+        "hash_after": "hC-6b"
+      },
+      "dispatch_id": "dp_t2b"
+    },
+    {
+      "ts": "2026-10-20T14:24:11+09:00",
+      "type": "file.changed",
+      "source": "watcher",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "change_id": "C-6",
+        "evidence_id": "EV-282",
+        "path": "src/pages/Reports.tsx",
+        "hash_before": "hC-6a",
+        "hash_after": "hC-6b",
+        "author_status": "confirmed",
+        "author_id": "emp_claude",
+        "author_evidence_id": "EV-281",
+        "context": {
+          "lease_holder": "emp_claude",
+          "running_dispatch": "dp_t2b"
+        },
+        "diff_summary": "+ 빈 달을 0으로 채움 (+9줄)"
+      },
+      "dispatch_id": "dp_t2b"
+    },
+    {
+      "ts": "2026-10-20T14:24:30+09:00",
+      "type": "employee.claim",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E3",
+      "payload": {
+        "employee_id": "emp_claude",
+        "task_id": "T-2",
+        "text": "금액 0인 달도 0으로 표시하도록 수정",
+        "changed_files": [
+          "src/pages/Reports.tsx"
+        ]
+      },
+      "dispatch_id": "dp_t2b"
+    },
+    {
+      "ts": "2026-10-20T14:24:30+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_t2b",
+        "task_id": "T-2",
+        "employee_id": "emp_claude",
+        "purpose": "task.rework",
+        "state": "completed",
+        "revision": 2
+      },
+      "dispatch_id": "dp_t2b"
+    },
+    {
+      "ts": "2026-10-20T14:24:32+09:00",
+      "type": "command.started",
+      "source": "runner",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "run_id": "RUN-3",
+        "command": "npm test",
+        "purpose": "test",
+        "task_id": "T-2",
+        "revision": 2
+      }
+    },
+    {
+      "ts": "2026-10-20T14:24:45+09:00",
+      "type": "command.finished",
+      "source": "runner",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "run_id": "RUN-3",
+        "command": "npm test",
+        "exit_code": 0,
+        "summary": "종료 코드 0 · 테스트 16개 통과(추가 1개: 0원 달)",
+        "evidence_id": "EV-291"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:24:45+09:00",
+      "type": "task.criterion_updated",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-2",
+        "criterion_id": "AC-3",
+        "status": "needs_boss",
+        "revision": 2
+      }
+    },
+    {
+      "ts": "2026-10-20T14:24:46+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-2",
+        "from": "in_progress",
+        "to": "in_review",
+        "reason": "재작업 완료 보고 + 변경 근거 + Core 테스트 통과",
+        "evidence_ids": [
+          "EV-282",
+          "EV-291"
+        ],
+        "revision": 2
+      }
+    },
+    {
+      "ts": "2026-10-20T14:24:46+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "done",
+        "task_id": "T-2",
+        "detail": "재작업 완료(재검토 대기)"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:24:47+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_r3",
+        "task_id": "T-2",
+        "employee_id": "emp_gpt",
+        "purpose": "task.review",
+        "state": "sent",
+        "read_only": true,
+        "revision": 2
+      },
+      "dispatch_id": "dp_r3"
+    },
+    {
+      "ts": "2026-10-20T14:24:47+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "reviewing",
+        "task_id": "T-2",
+        "detail": "리포트 페이지 재검토"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:24:58+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "idle",
+        "detail": "대기: T-2 재검토 결과 대기"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:24:50+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "working",
+        "detail": "14:25 정기 보고 작성"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:25:00+09:00",
+      "type": "report.published",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "report_id": "R-5",
+        "kind": "regular",
+        "period_start": "2026-10-20T14:20:00+09:00",
+        "period_end": "2026-10-20T14:25:00+09:00",
+        "narrator": "emp_gemini",
+        "facts": {
+          "changed_files": [
+            {
+              "path": "src/pages/Reports.tsx",
+              "author": "emp_claude",
+              "evidence_id": "EV-282"
+            }
+          ],
+          "task_transitions": [
+            {
+              "task_id": "T-2",
+              "from": "in_progress",
+              "to": "in_review"
+            },
+            {
+              "task_id": "T-2",
+              "from": "in_review",
+              "to": "in_progress"
+            },
+            {
+              "task_id": "T-2",
+              "from": "in_progress",
+              "to": "in_review"
+            }
+          ],
+          "commands": [
+            {
+              "command": "npm test",
+              "exit_code": 0,
+              "evidence_id": "EV-271"
+            },
+            {
+              "command": "npm test",
+              "exit_code": 0,
+              "evidence_id": "EV-291"
+            }
+          ],
+          "in_progress": [
+            {
+              "task_id": "T-2",
+              "owner": "emp_claude",
+              "note": "GPT 재검토 중"
+            }
+          ],
+          "waiting": [
+            {
+              "task_id": "T-3",
+              "owner": "emp_gpt",
+              "note": "T-2 의존"
+            }
+          ],
+          "approvals_pending": 0,
+          "incidents": [],
+          "next": [
+            "T-2 승인 시 T-3 라우트 연결"
+          ],
+          "progress": [
+            "T-2 완료 기준 0/2 검증됨(재검토 중, 1건 사장 확인 필요)"
+          ]
+        },
+        "narrative": "GPT 검토에서 T-2 반려 1회(금액 0인 달 누락). Claude 재작업 후 테스트 통과(EV-291), 재검토 중입니다.",
+        "narrative_validated": true
+      }
+    },
+    {
+      "ts": "2026-10-20T14:25:01+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "idle",
+        "detail": "다음 보고 14:30"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:25:40+09:00",
+      "type": "review.submitted",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E3",
+      "payload": {
+        "task_id": "T-2",
+        "reviewer": "emp_gpt",
+        "verdict": "approved",
+        "findings": [
+          {
+            "criterion_id": "AC-4",
+            "result": "met",
+            "note": "0원 달 표시·원화 형식 확인",
+            "required": true
+          },
+          {
+            "criterion_id": "AC-3",
+            "result": "unknown",
+            "note": "시각적 기준 — 사장 확인 필요",
+            "required": true
+          }
+        ],
+        "rework_count": 1,
+        "rework_limit": 2,
+        "revision": 2
+      },
+      "dispatch_id": "dp_r3"
+    },
+    {
+      "ts": "2026-10-20T14:25:40+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_r3",
+        "task_id": "T-2",
+        "employee_id": "emp_gpt",
+        "purpose": "task.review",
+        "state": "completed",
+        "revision": 2
+      },
+      "dispatch_id": "dp_r3"
+    },
+    {
+      "ts": "2026-10-20T14:25:40+09:00",
+      "type": "task.criterion_updated",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-2",
+        "criterion_id": "AC-4",
+        "status": "verified",
+        "evidence_id": "EV-291",
+        "revision": 2
+      }
+    },
+    {
+      "ts": "2026-10-20T14:25:41+09:00",
+      "type": "lease.released",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "lease_id": "L-3",
+        "reason": "업무 완료"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:25:41+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-2",
+        "from": "in_review",
+        "to": "done",
+        "reason": "검토 승인 + 기준 1/2 검증됨, 1건 사장 확인 필요",
+        "evidence_ids": [
+          "EV-291"
+        ],
+        "revision": 2
+      }
+    },
+    {
+      "ts": "2026-10-20T14:25:42+09:00",
+      "type": "lease.granted",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "lease_id": "L-4",
+        "task_id": "T-3",
+        "owner": "emp_gpt",
+        "path": "src/App.tsx",
+        "mode": "write",
+        "ttl_min": 15
+      }
+    },
+    {
+      "ts": "2026-10-20T14:25:42+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-3",
+        "from": "todo",
+        "to": "in_progress",
+        "reason": "T-2 완료로 의존 충족 + 직렬 슬롯 예약 성공",
+        "evidence_ids": [],
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:25:42+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_t3",
+        "task_id": "T-3",
+        "employee_id": "emp_gpt",
+        "purpose": "task.implement",
+        "state": "sent",
+        "revision": 1
+      },
+      "dispatch_id": "dp_t3"
+    },
+    {
+      "ts": "2026-10-20T14:25:42+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "working",
+        "task_id": "T-3",
+        "detail": "라우트 연결"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:25:42+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "idle",
+        "detail": "대기: T-3 검토 예정"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:27:30+09:00",
+      "type": "tool.edit_reported",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E2",
+      "payload": {
+        "evidence_id": "EV-301",
+        "employee_id": "emp_gpt",
+        "path": "src/App.tsx",
+        "change_id": "C-7",
+        "hash_before": "hC-7a",
+        "hash_after": "hC-7b"
+      },
+      "dispatch_id": "dp_t3"
+    },
+    {
+      "ts": "2026-10-20T14:27:31+09:00",
+      "type": "file.changed",
+      "source": "watcher",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "change_id": "C-7",
+        "evidence_id": "EV-302",
+        "path": "src/App.tsx",
+        "hash_before": "hC-7a",
+        "hash_after": "hC-7b",
+        "author_status": "confirmed",
+        "author_id": "emp_gpt",
+        "author_evidence_id": "EV-301",
+        "context": {
+          "lease_holder": "emp_gpt",
+          "running_dispatch": "dp_t3"
+        },
+        "diff_summary": "+ <Route path=\"/reports\"> (+3줄)"
+      },
+      "dispatch_id": "dp_t3"
+    },
+    {
+      "ts": "2026-10-20T14:27:50+09:00",
+      "type": "employee.claim",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E3",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "task_id": "T-3",
+        "text": "App.tsx에 /reports 라우트 추가",
+        "changed_files": [
+          "src/App.tsx"
+        ]
+      },
+      "dispatch_id": "dp_t3"
+    },
+    {
+      "ts": "2026-10-20T14:27:50+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:codex",
+      "actor": "emp_gpt",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_t3",
+        "task_id": "T-3",
+        "employee_id": "emp_gpt",
+        "purpose": "task.implement",
+        "state": "completed",
+        "revision": 1
+      },
+      "dispatch_id": "dp_t3"
+    },
+    {
+      "ts": "2026-10-20T14:27:52+09:00",
+      "type": "command.started",
+      "source": "runner",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "run_id": "RUN-4",
+        "command": "npm test",
+        "purpose": "test",
+        "task_id": "T-3",
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:28:08+09:00",
+      "type": "command.finished",
+      "source": "runner",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "run_id": "RUN-4",
+        "command": "npm test",
+        "exit_code": 0,
+        "summary": "종료 코드 0 · 테스트 16개 통과",
+        "evidence_id": "EV-311"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:28:09+09:00",
+      "type": "task.criterion_updated",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-3",
+        "criterion_id": "AC-5",
+        "status": "verified",
+        "evidence_id": "EV-311",
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:28:09+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-3",
+        "from": "in_progress",
+        "to": "in_review",
+        "reason": "작성자 완료 보고 + 변경 근거 + Core 테스트 통과",
+        "evidence_ids": [
+          "EV-302",
+          "EV-311"
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:28:09+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "done",
+        "task_id": "T-3",
+        "detail": "구현 완료(검토 대기)"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:28:10+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_r4",
+        "task_id": "T-3",
+        "employee_id": "emp_claude",
+        "purpose": "task.review",
+        "state": "sent",
+        "read_only": true,
+        "revision": 1
+      },
+      "dispatch_id": "dp_r4"
+    },
+    {
+      "ts": "2026-10-20T14:28:10+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "reviewing",
+        "task_id": "T-3",
+        "detail": "라우트 연결 검토"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:28:25+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "idle",
+        "detail": "대기 중"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:28:40+09:00",
+      "type": "review.submitted",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E3",
+      "payload": {
+        "task_id": "T-3",
+        "reviewer": "emp_claude",
+        "verdict": "approved",
+        "findings": [
+          {
+            "criterion_id": "AC-5",
+            "result": "met",
+            "note": "/reports 라우트 확인, 테스트 통과",
+            "required": true
+          }
+        ],
+        "rework_count": 0,
+        "rework_limit": 2,
+        "revision": 1
+      },
+      "dispatch_id": "dp_r4"
+    },
+    {
+      "ts": "2026-10-20T14:28:40+09:00",
+      "type": "dispatch.state_changed",
+      "source": "adapter:claude-code",
+      "actor": "emp_claude",
+      "evidence_level": "E2",
+      "payload": {
+        "dispatch_id": "dp_r4",
+        "task_id": "T-3",
+        "employee_id": "emp_claude",
+        "purpose": "task.review",
+        "state": "completed",
+        "revision": 1
+      },
+      "dispatch_id": "dp_r4"
+    },
+    {
+      "ts": "2026-10-20T14:28:41+09:00",
+      "type": "lease.released",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "lease_id": "L-4",
+        "reason": "업무 완료"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:28:41+09:00",
+      "type": "task.status_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task_id": "T-3",
+        "from": "in_review",
+        "to": "done",
+        "reason": "검토 승인 + 완료 기준 1/1 검증됨",
+        "evidence_ids": [
+          "EV-311"
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "ts": "2026-10-20T14:28:41+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "done",
+        "task_id": "T-3",
+        "detail": "검토 완료"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:28:55+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "idle",
+        "detail": "대기 중"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:29:00+09:00",
+      "type": "command.started",
+      "source": "runner",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "run_id": "RUN-5",
+        "command": "npm run dev",
+        "purpose": "preview"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:29:10+09:00",
+      "type": "preview.ready",
+      "source": "runner",
+      "actor": "core",
+      "evidence_level": "E1",
+      "payload": {
+        "url": "http://localhost:5173/reports",
+        "command": "npm run dev"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:29:50+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "working",
+        "detail": "14:30 정기 보고 작성"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:30:00+09:00",
+      "type": "report.published",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "report_id": "R-6",
+        "kind": "regular",
+        "period_start": "2026-10-20T14:25:00+09:00",
+        "period_end": "2026-10-20T14:30:00+09:00",
+        "narrator": "emp_gemini",
+        "facts": {
+          "changed_files": [
+            {
+              "path": "src/App.tsx",
+              "author": "emp_gpt",
+              "evidence_id": "EV-302"
+            }
+          ],
+          "task_transitions": [
+            {
+              "task_id": "T-2",
+              "from": "in_review",
+              "to": "done"
+            },
+            {
+              "task_id": "T-3",
+              "from": "todo",
+              "to": "in_progress"
+            },
+            {
+              "task_id": "T-3",
+              "from": "in_progress",
+              "to": "in_review"
+            },
+            {
+              "task_id": "T-3",
+              "from": "in_review",
+              "to": "done"
+            }
+          ],
+          "commands": [
+            {
+              "command": "npm test",
+              "exit_code": 0,
+              "evidence_id": "EV-311"
+            }
+          ],
+          "in_progress": [],
+          "waiting": [],
+          "approvals_pending": 0,
+          "incidents": [],
+          "next": [
+            "사장 결과물 확인: 차트 렌더(AC-3)"
+          ],
+          "progress": [
+            "전체 완료 기준 5개 중 4개 검증됨 · 1개 사장 확인 필요"
+          ]
+        },
+        "narrative": "T-2·T-3 완료(EV-291, EV-311). 미리보기 준비됨(/reports). 차트 렌더 확인만 사장 확인이 필요합니다.",
+        "narrative_validated": true
+      }
+    },
+    {
+      "ts": "2026-10-20T14:30:01+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "idle",
+        "detail": "다음 보고 14:35"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:30:00+09:00",
+      "type": "notification.raised",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "notification_id": "N-2",
+        "level": "info",
+        "title": "첫 결과물이 준비되었습니다",
+        "body": "미리보기: /reports · 검토 완료 + 테스트 통과(검증 완료: 기준 5개 중 4개) · 남은 1개 '차트 렌더 확인'은 사장 확인 필요"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:31:00+09:00",
+      "type": "boss.criterion_confirmed",
+      "source": "boss",
+      "actor": "boss",
+      "evidence_level": "T0",
+      "payload": {
+        "task_id": "T-2",
+        "criterion_id": "AC-3",
+        "revision": 2
+      }
+    },
+    {
+      "ts": "2026-10-20T14:31:01+09:00",
+      "type": "notification.raised",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "notification_id": "N-3",
+        "level": "info",
+        "title": "목표 1차 완료",
+        "body": "모든 완료 기준 5/5 검증됨(1건 사장 확인)"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:31:20+09:00",
+      "type": "boss.instruction",
+      "source": "boss",
+      "actor": "boss",
+      "evidence_level": "T0",
+      "payload": {
+        "text": "막대 색을 지출 카테고리별로",
+        "target": "all"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:31:21+09:00",
+      "type": "task.created",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "task": {
+          "id": "T-4",
+          "title": "막대 색을 지출 카테고리별로",
+          "owner": "emp_claude",
+          "reviewer": "emp_gpt",
+          "decision": null,
+          "depends_on": [],
+          "criteria": [
+            {
+              "id": "AC-6",
+              "text": "카테고리별 막대 색 구분 (미리보기 확인)",
+              "verify": "manual_preview"
+            }
+          ],
+          "leases": [
+            {
+              "path": "src/pages/Reports.tsx",
+              "mode": "write"
+            }
+          ],
+          "impact_flag": "사장 수정 요청 — 변경 검토 회의 진행"
+        }
+      }
+    },
+    {
+      "ts": "2026-10-20T14:31:22+09:00",
+      "type": "meeting.called",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "meeting_id": "M-2",
+        "kind": "change_review",
+        "topic": "T-4 카테고리별 막대 색 — 변경 검토",
+        "topic_key": "reports.chart-colors",
+        "related_tasks": [
+          "T-4"
+        ],
+        "participants": [
+          {
+            "employee_id": "emp_claude",
+            "role": "participant"
+          },
+          {
+            "employee_id": "emp_gpt",
+            "role": "participant"
+          },
+          {
+            "employee_id": "emp_gemini",
+            "role": "recorder"
+          }
+        ],
+        "limits": {
+          "utterances": 2,
+          "confirmations": 2,
+          "minutes": 5
+        }
+      }
+    },
+    {
+      "ts": "2026-10-20T14:31:22+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gpt",
+        "state": "meeting",
+        "sub": "listening",
+        "meeting_id": "M-2",
+        "detail": "변경 검토 회의 참석"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:31:22+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "meeting",
+        "sub": "listening",
+        "meeting_id": "M-2",
+        "detail": "변경 검토 회의 참석"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:31:22+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_gemini",
+        "state": "meeting",
+        "sub": "listening",
+        "meeting_id": "M-2",
+        "detail": "변경 검토 회의 기록"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:31:22+09:00",
+      "type": "meeting.started",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "meeting_id": "M-2"
+      }
+    },
+    {
+      "ts": "2026-10-20T14:31:22+09:00",
+      "type": "dispatch.state_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "dispatch_id": "dp_m2_u1",
+        "task_id": null,
+        "employee_id": "emp_claude",
+        "purpose": "meeting.utterance",
+        "state": "sent",
+        "read_only": true
+      },
+      "dispatch_id": "dp_m2_u1"
+    },
+    {
+      "ts": "2026-10-20T14:31:22+09:00",
+      "type": "employee.activity_changed",
+      "source": "core",
+      "actor": "core",
+      "evidence_level": "system",
+      "payload": {
+        "employee_id": "emp_claude",
+        "state": "meeting",
+        "sub": "speaking",
+        "meeting_id": "M-2",
+        "detail": "카테고리 색 방안"
+      }
+    }
+  ]
+}

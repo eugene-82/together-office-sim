@@ -1,0 +1,21 @@
+# Dependencies, build outputs and test artifacts
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Local environment files; keep shareable examples
+.env
+.env.*
+!.env.example
+
+# Raw tool sessions and the local experiment checkout
+/experiments/logs/
+/experiments/sandbox/
+
+# Python and OS caches
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

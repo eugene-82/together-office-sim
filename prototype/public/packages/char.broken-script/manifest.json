@@ -1,0 +1,12 @@
+{
+  "schema": "together.character/1",
+  "id": "char.broken-script",
+  "version": "0.1.0",
+  "engine": ">=1.0 <2.0",
+  "name": "검증 실패 예시(스크립트·경로 탈출 포함)",
+  "spritesheet": "../../evil/sheet.png",
+  "frameSize": [32, 48],
+  "directions": ["down"],
+  "motions": { "idle": { "frames": [0], "fps": 1, "loop": true } },
+  "files": ["manifest.json", "hook.js"]
+}
